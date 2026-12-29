@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tryfoliq: Try a career</title>
+<meta name="description" content="Tryfoliq is a proposed nine-month career programme for students in Classes 9 to 12. Explore a field, do real work in it and build a portfolio.">
+<link href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* EDIT COLOURS HERE */
+:root{--navy:#12203A;--accent:#A8481F;--stone:#ECEFF2;--line:#CDD3DB;--text:#1B2536;--soft:#53607A}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{font:400 1.0625rem/1.65 Inter,system-ui,sans-serif;color:var(--text);background:#fff}
+h1,h2,h3{font-family:Gelasio,Georgia,serif;font-weight:500;line-height:1.15;color:var(--navy);text-wrap:balance}
+h1{font-size:clamp(2.6rem,5.2vw,4.4rem);line-height:1.06;letter-spacing:-.015em}
+h2{font-size:clamp(2rem,3.6vw,2.9rem)}
+h3{font-size:1.5rem}
+.wrap{max-width:1180px;margin:auto;padding:0 28px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.nav{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:32px;height:72px}
+.logo{font:500 1.6rem Gelasio,Georgia,serif;color:var(--navy);text-decoration:none;margin-right:auto}
+.links{display:flex;align-items:center;gap:32px}
+.links a{color:var(--text);text-decoration:none;font-size:.97rem}
+.links a:not(.btn):hover{text-decoration:underline;text-underline-offset:6px}
+.btn{display:inline-block;background:var(--accent);color:#fff!important;text-decoration:none;font-weight:600;padding:13px 24px;border-radius:3px;transition:background .2s}
+.btn:hover{background:#873817}
+.menu{display:none;background:none;border:1px solid var(--line);border-radius:3px;padding:8px 14px;font:500 .95rem Inter,sans-serif;color:var(--navy)}
+.hero{background:var(--navy);color:#DDE3EC;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:72px;align-items:end;padding-top:88px}
+.hero .copy{padding-bottom:96px}
+.hero h1{color:#fff}
+.hero .copy>p{font-size:1.2rem;max-width:32em;margin:28px 0 36px}
+.hero .text{color:#fff;margin-left:26px;text-underline-offset:6px;white-space:nowrap}
+.switch{display:flex;gap:26px;margin-bottom:18px}
+.switch button{background:none;border:0;border-bottom:2px solid transparent;padding:6px 0;font:500 1rem Inter,sans-serif;color:inherit;opacity:.7;cursor:pointer}
+.switch button[aria-pressed=true]{opacity:1;border-color:currentColor}
+/* example documents */
+.doc{background:#fff;color:var(--text);border:1px solid var(--line);padding:30px 34px}
+.doc header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:2px solid var(--navy);padding-bottom:12px;margin-bottom:8px}
+.doc header b{font:500 1.3rem Gelasio,Georgia,serif;color:var(--navy)}
+.doc header span{font-size:.9rem;color:var(--soft)}
+.doc ol{padding-left:22px}.doc ol li{padding:11px 0 11px 6px;border-bottom:1px solid var(--line)}
+.doc table{width:100%;border-collapse:collapse}
+.doc th,.doc td{text-align:left;vertical-align:top;padding:11px 0;border-bottom:1px solid var(--line)}
+.doc th{width:34%;font-weight:500;color:var(--soft);padding-right:14px}
+.note{font:italic 400 1.12rem/1.5 Gelasio,Georgia,serif;color:var(--accent);margin-top:18px}
+.page{border:0;border-radius:2px 2px 0 0;min-height:430px;padding:36px 38px}
+.page ul{list-style:none}
+.page a{display:flex;justify-content:space-between;gap:18px;padding:15px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.page a:hover span{text-decoration:underline;text-underline-offset:4px}
+.page em{font-style:normal;color:var(--soft);white-space:nowrap}
+[data-field=biz] .law,[data-field=law] .biz{display:none}
+/* motion: example pages are written in line by line */
+@keyframes write{from{clip-path:inset(0 100% 0 -30px)}to{clip-path:inset(0 0 0 -30px)}}
+.js .doc li,.js .doc tr,.js .doc .note{clip-path:inset(0 100% 0 -30px)}
+.js .seen .doc li,.js .seen .doc tr,.js .seen .doc .note{animation:write .7s ease-out forwards}
+.js .seen .doc :is(li,tr):nth-child(2){animation-delay:.25s}.js .seen .doc :is(li,tr):nth-child(3){animation-delay:.5s}.js .seen .doc :is(li,tr):nth-child(4){animation-delay:.75s}
+.js .seen .doc .note{animation-delay:1.15s}
+.facts{border-bottom:1px solid var(--line)}
+.facts dl{display:grid;grid-template-columns:repeat(4,1fr)}
+.facts div div{padding:34px 24px 34px 0}
+.facts dt{font:500 1.55rem/1.2 Gelasio,Georgia,serif;color:var(--navy)}
+.facts dd{color:var(--soft)}
+section{padding:112px 0}
+.head{max-width:680px}.head p{margin-top:16px}
+/* PHOTOS: put the picture as background-image on each .photo */
+.photo{background:#D5DBE3 center/cover;display:flex;align-items:flex-end;color:var(--navy)}
+.photo figcaption{padding:18px 22px;font-size:.95rem}
+.photo.wide{height:320px}
+.jhead{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:28px}
+.jhead .switch{margin:0;color:var(--navy)}
+.stage{display:grid;grid-template-columns:.85fr 1.15fr;gap:88px;align-items:center;padding:60px 0;border-top:1px solid var(--line)}
+.when{color:var(--accent);font-weight:600}
+.stage h3{font-size:2.1rem;margin:6px 0 14px}
+.stone{background:var(--stone)}
+.group{display:grid;grid-template-columns:.85fr 1.15fr;gap:88px;border-top:1px solid #B9C1CC;padding:36px 0}
+.head+.group{margin-top:48px}
+.group dl div{display:grid;grid-template-columns:180px 1fr;gap:20px;padding:9px 0}
+dt{font-weight:600;color:var(--navy)}
+.parents{display:grid;grid-template-columns:1fr 1fr;gap:88px;align-items:center}
+.parents p.t{margin-top:18px}
+.safe{display:grid;grid-template-columns:.85fr 1.15fr;gap:88px;padding-top:0}
+.safe dl div{padding:18px 0;border-bottom:1px solid var(--line)}
+.fee{background:var(--navy);color:#DDE3EC}
+.fee .wrap{display:grid;grid-template-columns:1fr 1fr;gap:88px;align-items:start}
+.fee h2{color:#fff}
+.fee .amt{font:500 clamp(3.4rem,7vw,5.4rem)/1.1 Gelasio,Georgia,serif;color:#fff;margin-top:18px}
+.fee h3{color:#fff;font-size:1.25rem;margin-bottom:6px}
+.fee .btn{margin-top:28px}
+.faq{display:grid;grid-template-columns:.85fr 1.15fr;gap:88px}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{font-weight:600;color:var(--navy);cursor:pointer}
+details p{margin-top:10px}
+.contact .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:44px;border-top:1px solid #B9C1CC;padding-top:24px}
+footer.f{padding:32px 0;font-size:.95rem;color:var(--soft)}
+@media(max-width:900px){
+.menu{display:block}
+.links{display:none;position:absolute;left:0;right:0;top:72px;background:#fff;border-bottom:1px solid var(--line);padding:20px 28px 26px;flex-direction:column;align-items:flex-start;gap:18px}
+.links.open{display:flex}
+.hero .wrap,.stage,.group,.parents,.safe,.fee .wrap,.faq{grid-template-columns:minmax(0,1fr);gap:32px}
+.hero .wrap{padding-top:56px}.hero .copy{padding-bottom:16px}
+.hero .text{display:inline-block;margin:18px 0 0}
+.facts dl{grid-template-columns:1fr 1fr}.facts div div{padding:22px 14px 22px 0}
+section{padding:72px 0}.jhead{flex-direction:column;align-items:flex-start}
+.group dl div{grid-template-columns:1fr;gap:0}
+.doc,.page{padding:24px 22px}.page{min-height:0;padding-bottom:36px}
+.contact .cols{grid-template-columns:1fr;gap:18px}
+.photo.wide{height:260px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .doc li,.js .doc tr,.js .doc .note{clip-path:none}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-field="biz">
+<div class="nav"><div class="wrap"><a class="logo" href="#top">Tryfoliq</a><button class="menu" aria-expanded="false" aria-controls="links">Menu</button>
+<nav class="links" id="links"><a href="#programme">The programme</a><a href="#included">What’s included</a><a href="#parents">For parents</a><a href="#fees">Fees</a><a class="btn" href="#contact">Contact us</a></nav></div></div>
+
+<div class="hero" id="top"><div class="wrap">
+<div class="copy"><h1>Try a career before you choose it</h1>
+<p>A nine-month programme for students in Classes 9 to 12. They explore a field, do real work in it, and finish with a portfolio that shows what they can do.</p>
+<a class="btn" href="#contact">Register interest</a><a class="text" href="#programme">See the programme</a></div>
+<div class="watch"><div class="switch" role="group" aria-label="Show examples for"><button data-f="biz" aria-pressed="true">Business</button><button data-f="law" aria-pressed="false">Law</button></div><div class="biz"><div class="doc page"><header><b>Portfolio contents</b><span>Example</span></header><ul><li><a href="#stage1"><span>Interview with a boutique owner</span><em>Month 2</em></a></li><li><a href="#stage2"><span>Job shadowing log</span><em>Month 5</em></a></li><li><a href="#stage3"><span>Final project plan</span><em>Month 7</em></a></li><li><a href="#stage4"><span>Project record: strap repair kits</span><em>Month 9</em></a></li></ul><p class="note">Mentor: the budget improved most this year.</p></div></div><div class="law"><div class="doc page"><header><b>Portfolio contents</b><span>Example</span></header><ul><li><a href="#stage1"><span>Interview with a practising lawyer</span><em>Month 2</em></a></li><li><a href="#stage2"><span>Job shadowing log</span><em>Month 5</em></a></li><li><a href="#stage3"><span>Final case plan</span><em>Month 7</em></a></li><li><a href="#stage4"><span>Moot court record</span><em>Month 9</em></a></li></ul><p class="note">Mentor: the answers under questioning improved most.</p></div></div></div></div></div>
+
+<div class="facts"><div class="wrap"><dl>
+<div><dt>9 months</dt><dd>April to December</dd></div><div><dt>Up to 15</dt><dd>students in a group</dd></div><div><dt>2 sessions a month</dt><dd>with professionals</dd></div><div><dt>January to March</dt><dd>kept free for exams</dd></div></dl></div></div>
+
+<section id="programme"><div class="wrap"><div class="jhead"><div class="head"><h2>Four stages, and the work each one produces</h2><p>The first pilot is planned from April 2027 with two fields. Switch between them to see the kind of work a student could produce.</p></div><div class="switch" role="group" aria-label="Show examples for"><button data-f="biz" aria-pressed="true">Business</button><button data-f="law" aria-pressed="false">Law</button></div></div><article class="stage" id="stage1"><div class="txt"><p class="when">Months 1 to 3</p><h3>Explore</h3><p>Students pick a field, research it, then question professionals in groups of up to 15. They also visit a workplace to see what a normal day involves.</p></div><div class="biz"><div class="doc"><header><b>Questions for a boutique owner</b><span>Example</span></header><ol><li>How did you choose your first product?</li><li>What did you get wrong about pricing?</li><li>Which cost surprised you most?</li></ol><p class="note">Mentor: good. Ask for a real number each time.</p></div></div><div class="law"><div class="doc"><header><b>Questions for a practising lawyer</b><span>Example</span></header><ol><li>How much of your day is spent in court?</li><li>How do you prepare a weak case?</li><li>What do you wish you had read at 16?</li></ol><p class="note">Mentor: good. Follow up on the second answer.</p></div></div></article><article class="stage" id="stage2"><div class="txt"><p class="when">Months 4 to 6</p><h3>Learn and practise</h3><p>College students teach online on Mondays and Tuesdays. Each month has one project, alongside live projects and job shadowing.</p></div><div class="biz"><div class="doc"><header><b>Job shadowing log</b><span>Example</span></header><table><tr><th scope="row">10:00</th><td>Stock check and reorder list</td></tr><tr><th scope="row">11:30</th><td>Call with a fabric supplier</td></tr><tr><th scope="row">2:00</th><td>Handling a customer return</td></tr></table><p class="note">What I learned: returns take longer than sales.</p></div></div><div class="law"><div class="doc"><header><b>Job shadowing log</b><span>Example</span></header><table><tr><th scope="row">10:00</th><td>Reading a client file</td></tr><tr><th scope="row">11:30</th><td>Drafting a legal notice</td></tr><tr><th scope="row">2:00</th><td>Finding earlier judgments</td></tr></table><p class="note">What I learned: most of the day is reading.</p></div></div></article><article class="stage" id="stage3"><div class="txt"><p class="when">Month 7</p><h3>Prepare</h3><p>Students choose a problem, idea or case and turn it into a plan. Mentors question the plan before any work begins.</p></div><div class="biz"><div class="doc"><header><b>Final project plan</b><span>Example</span></header><table><tr><th scope="row">Problem</th><td>School bags wear out at the strap</td></tr><tr><th scope="row">Customer</th><td>Students in Classes 6 to 8</td></tr><tr><th scope="row">Budget</th><td>₹1,700 for 20 repair kits</td></tr><tr><th scope="row">Test</th><td>Two weeks, one school</td></tr></table><p class="note">Mentor: who pays, the student or the parent?</p></div></div><div class="law"><div class="doc"><header><b>Final case plan</b><span>Example</span></header><table><tr><th scope="row">Issue</th><td>Can a school keep a confiscated phone?</td></tr><tr><th scope="row">Side</th><td>For the student</td></tr><tr><th scope="row">Sources</th><td>School rules, consumer guidance</td></tr><tr><th scope="row">Practice</th><td>Two rounds before the moot</td></tr></table><p class="note">Mentor: prepare the school’s best argument too.</p></div></div></article><article class="stage" id="stage4"><div class="txt"><p class="when">Months 8 and 9</p><h3>Build</h3><p>Two months to make it real, with a professional available one day a week for doubts. The work is then presented at the annual event.</p></div><div class="biz"><div class="doc"><header><b>Project record</b><span>Example</span></header><table><tr><th scope="row">Made</th><td>20 kits at ₹85 each</td></tr><tr><th scope="row">Sold</th><td>14 kits at ₹150 each</td></tr><tr><th scope="row">Money in</th><td>₹2,100</td></tr><tr><th scope="row">Left after costs</th><td>₹400</td></tr></table><p class="note">Changed after feedback: a longer strap.</p></div></div><div class="law"><div class="doc"><header><b>Moot court record</b><span>Example</span></header><table><tr><th scope="row">Argued</th><td>Keeping the phone needs a clear rule</td></tr><tr><th scope="row">Judge asked</th><td>What if parents signed the rule?</td></tr><tr><th scope="row">Answered</th><td>The rule set no time limit</td></tr><tr><th scope="row">Improve</th><td>Quote the source first</td></tr></table><p class="note">Changed after feedback: a shorter opening.</p></div></div></article></div></section>
+
+<figure class="photo wide" id="photo1"><figcaption>Photo space: students in discussion with a professional</figcaption></figure>
+
+<section id="included" class="stone"><div class="wrap"><div class="head"><h2>What’s included</h2></div><div class="group"><h3>Learn from people who do the work</h3><dl><div><dt>Expert discussions</dt><dd>Two one-hour sessions a month. Students research first, then ask.</dd></div><div><dt>Workplace visits</dt><dd>See how a normal working day runs.</dd></div><div><dt>Job shadowing</dt><dd>Observe a professional, with adult supervision.</dd></div></dl></div><div class="group"><h3>Practise the work</h3><dl><div><dt>Online classes</dt><dd>Mondays and Tuesdays, taught by college students.</dd></div><div><dt>Projects</dt><dd>One project a month, plus live projects.</dd></div><div><dt>Competitions</dt><dd>Every two months, such as a mock shark tank or moot court.</dd></div><div><dt>Gap fixing</dt><dd>Weak areas are identified and worked on.</dd></div></dl></div><div class="group"><h3>Show the work</h3><dl><div><dt>Two-month build</dt><dd>A real project, with a weekly doubt day.</dd></div><div><dt>Portfolio</dt><dd>Projects, mentor feedback and results in one place.</dd></div><div><dt>Annual event</dt><dd>Students present to parents and teachers.</dd></div><div><dt>Parent calls</dt><dd>A personal progress call every month.</dd></div></dl></div></div></section>
+
+<section id="parents"><div class="wrap parents"><div><h2>Parents hear from us every month</h2><p class="t">We call you personally to talk through what your child attended, what they made, and what needs more work. At the end of the year, you see the finished work presented at the annual event.</p></div>
+<div class="watch"><div class="doc"><header><b>Monthly report, Business</b><span>Example</span></header><table><tr><th scope="row">Attendance</th><td>7 of 8 classes</td></tr><tr><th scope="row">Project</th><td>Costing one product, submitted</td></tr><tr><th scope="row">Doing well</th><td>Presenting to a group</td></tr><tr><th scope="row">Needs work</th><td>Budgeting</td></tr></table><p class="note">Next step: compare prices from two suppliers.</p></div></div></div></section>
+
+<section style="padding-top:0"><div class="wrap safe"><div><h2>Safety commitments</h2></div><dl>
+<div><dt>Written consent</dt><dd>From a parent before joining and before every visit.</dd></div>
+<div><dt>Adult supervision</dt><dd>At visits, job shadowing and any selling to customers.</dd></div>
+<div><dt>No private messaging</dt><dd>Mentors do not message students privately.</dd></div>
+<div><dt>Limited data</dt><dd>We collect only what the programme needs.</dd></div></dl></div></section>
+
+<section id="fees" class="fee"><div class="wrap"><div><h2>Proposed fee</h2><p class="amt">₹12,000</p><p>per student for the nine-month programme</p></div>
+<div><h3>Covers</h3><p>Expert sessions, online classes, projects, competitions, visits, monthly parent calls and the annual event.</p><br><h3>Still to be confirmed</h3><p>The final fee, payment plan, refund terms and any extra costs such as travel. You will have these in writing before you enrol.</p><a class="btn" href="#contact">Register interest</a></div></div></section>
+
+<section id="faq"><div class="wrap faq"><h2>Questions parents ask</h2><div><details><summary>Who is it for?</summary><p>School students in Classes 9–12.</p></details><details><summary>Will it disturb studies?</summary><p>Sessions are spread out, and there is a break from January to March for exams. Weekly timings will be shared before joining.</p></details><details><summary>Does my child need to know their career already?</summary><p>No. The programme is for finding out. Learning that a field is not for you is also a useful result.</p></details><details><summary>Does it guarantee college admission or a job?</summary><p>No. It helps your child explore an interest and collect proof of their work, which can support an application alongside good academics.</p></details><details><summary>Will my child earn money from the business project?</summary><p>Not necessarily. The goal is to learn by testing with real customers. Any revenue is a bonus.</p></details><details><summary>What happens if we want to leave or get a refund?</summary><p>[To be decided: add the refund and cancellation policy here before taking any payment.]</p></details></div></div></section>
+
+<section id="contact" class="stone contact"><div class="wrap"><div class="head"><h2>Speak to us before you decide</h2><p>There is nothing to pay now. Contact us, attend a free school workshop, then decide as a family.</p></div>
+<!-- REPLACE with real contact details -->
+<div class="cols"><p><b>Parents</b><br>[phone number]</p><p><b>Email</b><br>[email address]</p><p><b>Schools</b><br>[contact person]</p></div></div></section>
+
+<footer class="f"><div class="wrap">Tryfoliq is a proposed programme and details may change before the pilot. It does not guarantee admission, a job or income.</div></footer>
+
+<script>
+const $$=s=>document.querySelectorAll(s);
+$$('[data-f]').forEach(b=>b.onclick=()=>{document.body.dataset.field=b.dataset.f;$$('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===b.dataset.f))});
+const m=document.querySelector('.menu'),n=document.getElementById('links');
+m.onclick=()=>m.setAttribute('aria-expanded',n.classList.toggle('open'));
+n.onclick=()=>{n.classList.remove('open');m.setAttribute('aria-expanded',false)};
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('seen');io.unobserve(x.target)}}),{threshold:.25});
+$$('.watch,.stage').forEach(x=>io.observe(x));
+</script>
+</body></html>
